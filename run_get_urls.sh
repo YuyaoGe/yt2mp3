@@ -5,12 +5,13 @@
 # ============================================================
 
 # --- 可修改参数 ---
-CHANNEL_URL="https://www.youtube.com/@ChannelName"   # YouTube 频道地址
+CHANNEL_URL="https://www.youtube.com/@ChannelName"   # 频道地址，也可以是播放列表 (playlist?list=... 或带 &list= 的视频链接)
 OUTPUT_FILE="channel_urls.txt"                        # 输出文件名
 COOKIES_FROM_BROWSER="safari"                            # 从浏览器读取 cookies (safari/chrome/firefox/edge/brave/opera/chromium)
                                                          # 留空则使用 COOKIES_FILE
 COOKIES_FILE="cookies.txt"                               # Netscape 格式 cookies 文件 (仅在 COOKIES_FROM_BROWSER 为空时使用)
 MAX_COUNT="0"                                         # 最多提取视频数 (0 = 全部)
+TABS="videos,streams,shorts"                         # 频道要包含的标签页 (播放列表忽略此项)
 PROXY=""                                              # 代理地址，留空则不使用 (例: socks5://127.0.0.1:1080)
 # ------------------
 
@@ -19,11 +20,6 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 [ -f "${SCRIPT_DIR}/local/run_get_urls.conf" ] && . "${SCRIPT_DIR}/local/run_get_urls.conf"
 PYTHON="${SCRIPT_DIR}/venv/bin/python3.12"
 SCRIPT="${SCRIPT_DIR}/get_channel_urls.py"
-
-if [ -z "${COOKIES_FROM_BROWSER}" ] && [ ! -f "${SCRIPT_DIR}/${COOKIES_FILE}" ]; then
-    echo "Error: ${COOKIES_FILE} not found"
-    exit 1
-fi
 
 echo "========================================"
 echo "  YouTube Channel URL Extractor"
@@ -50,6 +46,7 @@ else
 fi
 
 [ "${MAX_COUNT}" != "0" ] && ARGS+=(-n "${MAX_COUNT}")
+[ -n "${TABS}" ]         && ARGS+=(--tabs "${TABS}")
 [ -n "${PROXY}" ]         && ARGS+=(--proxy "${PROXY}")
 
 "${PYTHON}" "${SCRIPT}" "${ARGS[@]}"

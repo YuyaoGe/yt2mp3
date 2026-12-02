@@ -1,55 +1,17 @@
-# Python
-venv/
+# Allowlist: only the toolkit's code and docs are ever committed.
+# Everything else in this folder (audio, URL lists, settings, cookies, review
+# pages, backups, transcripts, notes) stays local, whatever it is named.
+/*
+!/.gitignore
+!/README.md
+!/README_zh.md
+!/requirements.txt
+!/*.py
+!/*.sh
+!/*.swift
+
+# Never, even if a rule above would allow it
 __pycache__/
 *.pyc
-
-# Cookies & credentials
-cookies.txt
-cookies.json
-
-# Downloaded and processed audio (never commit media)
-output/
-output*/
-podcast/
-covers/
-test/
-*.mp3
-*.m4a
-*.opus
-*.flac
-*.wav
-*.lrc
-*.vtt
-*.srt
-*.webp
-*.part
-
-# URL lists (user-specific)
-input.txt
-test_url.txt
-channel_*.txt
-
-# Logs and scratch files
-*.log
-.transcribe.log
-.urls*
-.bench*/
-.single.txt
-.test_one.txt
-
-# Internal tools
-add_metadata.py
-
-# macOS
-.DS_Store
-
-# Claude Code
-.claude/
-
-# Personal settings, notes and working folders (never commit)
-local/
-playlist_*.txt
-review*/
-_untrimmed_backup/
-_archived_skills/
-.workbuddy/
+cookies*.txt
+cookies*.json

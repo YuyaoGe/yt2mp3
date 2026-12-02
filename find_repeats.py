@@ -301,6 +301,8 @@ def main():
         return
 
     files = sorted(glob.glob(os.path.join(args.source, "*.mp3")))
+    if not files:
+        sys.exit(f"No MP3s in {args.source}")
     print(f"fingerprinting {len(files)} files ...", flush=True)
     H, dur = [], []
     for f in files:
